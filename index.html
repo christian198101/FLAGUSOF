@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#18181b" />
-  <title>FLAGUSOF Moda | Tienda de Ropa Primera y Segunda Mano</title>
+  <title>FLAGUSOF Moda | Tienda de Ropa Primera y Moda Circular</title>
   <link rel="icon" type="image/jpeg" href="logo-flagusof.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +77,53 @@
       bottom: 18px;
       left: 18px;
       opacity: 0.82;
+    }
+
+    /* ========================================================
+       ETIQUETA Y ESTILO PARA PRODUCTOS VENDIDOS
+       ======================================================== */
+    .is-sold .sh-album-cover > img:first-child,
+    .is-sold .product-img-wrap > img:first-child {
+      filter: grayscale(65%) brightness(0.85);
+    }
+
+    .sold-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      background: rgba(185, 28, 28, 0.92);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 8px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      z-index: 8;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .is-sold .sh-hover-overlay {
+      display: none;
+    }
+
+    .lb-add-btn:disabled,
+    .add-cart-btn:disabled {
+      background: #9ca3af;
+      color: #ffffff;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .lb-add-btn:disabled:hover,
+    .add-cart-btn:disabled:hover {
+      background: #9ca3af;
+      color: #ffffff;
     }
 
     /* Top Announcement Bar */
@@ -1557,6 +1604,11 @@
         height: 190px;
       }
 
+      .sold-badge {
+        font-size: 0.82rem;
+        padding: 6px 14px;
+      }
+
       .watermark-logo {
         width: 34px;
         height: 34px;
@@ -1901,6 +1953,7 @@
 
     /* =====================================================================
        GALERÍA EXCLUSIVA DE SEGUNDA MANO
+       Para marcar una prenda como vendida, cambia sold: false -> sold: true
        ===================================================================== */
     const secondHandAlbums = [
       {
@@ -1912,6 +1965,7 @@
         details: "Sin detalles, tela elastizada firme y broches intactos.",
         price: 15000,
         condition: "Segunda Mano",
+        sold: false,
         photos: [
           "body-negro-1.jpg",
           "body-negro-2.jpg",
@@ -1927,6 +1981,7 @@
         details: "Tela suave, leve roce interno imperceptible al usarlo.",
         price: 14500,
         condition: "Segunda Mano",
+        sold: false,
         photos: [
           "body-blanco-1.jpg",
           "body-blanco-2.jpg",
@@ -1942,6 +1997,7 @@
         details: "Abrigo de invierno estilo chándal original Fila, sin detalles.",
         price: 25000,
         condition: "Segunda Mano",
+        sold: false,
         photos: [
           "buzo-fila-1.jpg",
           "buzo-fila-2.jpg",
@@ -1957,6 +2013,7 @@
         details: "Buzo rojo marca Lets Go en muy buen estado.",
         price: 17000,
         condition: "Segunda Mano",
+        sold: false,
         photos: [
           "buzo-rojo-1.jpg",
           "buzo-rojo-2.jpg",
@@ -1967,6 +2024,7 @@
 
     /* =====================================================================
        CATÁLOGO GENERAL (SOLO PRIMERA MANO)
+       También puedes agregar sold: true en cualquier prenda sin stock
        ===================================================================== */
     const products = [
       {
@@ -1976,6 +2034,7 @@
         categoryLabel: "Ropa Mujer",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Talle M",
         price: 48500,
         desc: "Corte estructurado ligero ideal para media estación. Nuevo con etiqueta.",
@@ -1988,6 +2047,7 @@
         categoryLabel: "Ropa de Hombre",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Talle L",
         price: 34000,
         desc: "Tejido 100% algodón respirable, calce regular clásico.",
@@ -2000,6 +2060,7 @@
         categoryLabel: "Ropa Niños",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Talle 6 años",
         price: 29000,
         desc: "Frisa suave peinada súper cómoda para jugar todos los días.",
@@ -2012,6 +2073,7 @@
         categoryLabel: "Ropa Informal",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Talle XL",
         price: 38000,
         desc: "Buzo con capucha estilo streetwear de algodón pesado.",
@@ -2024,6 +2086,7 @@
         categoryLabel: "Calzados",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Talle 39",
         price: 54000,
         desc: "Suela liviana antideslizante y plantilla acolchada de alto confort.",
@@ -2036,6 +2099,7 @@
         categoryLabel: "Accesorios",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Único",
         price: 24500,
         desc: "Correa regulable y herrajes metálicos color bronce.",
@@ -2048,6 +2112,7 @@
         categoryLabel: "Accesorios",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Único",
         price: 19500,
         desc: "Filtro UV400 con estuche rígido incluido.",
@@ -2060,6 +2125,7 @@
         categoryLabel: "Ropa Mujer",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Talle S",
         price: 42000,
         desc: "Caída fluida elegante para eventos o salidas nocturnas.",
@@ -2072,6 +2138,7 @@
         categoryLabel: "Ropa de Hombre",
         condition: "Primera Mano",
         isSecondHand: false,
+        sold: false,
         size: "Talle 42",
         price: 41000,
         desc: "Bolsillos laterales funcionales y ajuste cómodo en cintura.",
@@ -2182,8 +2249,9 @@
 
       container.innerHTML = filteredAlbums.map((album) => {
         const originalIdx = secondHandAlbums.findIndex(a => a.id === album.id);
+        const isSold = Boolean(album.sold);
         return `
-          <div class="sh-album-card" tabindex="0" role="button"
+          <div class="sh-album-card ${isSold ? 'is-sold' : ''}" tabindex="0" role="button"
                onclick="openLightbox(${originalIdx})"
                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${originalIdx});}">
             <div class="sh-album-cover">
@@ -2194,6 +2262,7 @@
                 onerror="handleImageError(this, '${escapeHtml(album.photos[0])}')"
               >
               <img src="logo-flagusof.jpeg" alt="" class="watermark-logo" onerror="this.style.display='none'">
+              ${isSold ? `<span class="sold-badge">VENDIDO</span>` : ''}
               <span class="sh-photo-count">📷 ${album.photos.length} fotos</span>
               <div class="sh-hover-overlay">
                 <span>Ver galería de fotos</span>
@@ -2207,8 +2276,8 @@
                 </div>
                 <div class="sh-album-price">${formatPrice(album.price)}</div>
               </div>
-              <div class="sh-status-badge">
-                <strong>Estado:</strong> ${escapeHtml(album.itemStatus || 'Impecable')}
+              <div class="sh-status-badge" style="${isSold ? 'background:#fee2e2;color:#991b1b;' : ''}">
+                <strong>Estado:</strong> ${isSold ? 'Vendido' : escapeHtml(album.itemStatus || 'Impecable')}
               </div>
               <p class="sh-details-text">
                 <strong>Detalles:</strong> ${escapeHtml(album.details || 'Sin detalles.')}
@@ -2370,32 +2439,42 @@
       currentPhotoIndex = 0;
       resetZoom();
 
-      document.getElementById('lbTitle').textContent = currentAlbum.title;
+      document.getElementById('lbTitle').textContent = currentAlbum.sold
+        ? `${currentAlbum.title} (VENDIDO)`
+        : currentAlbum.title;
       document.getElementById('lbDetailsNote').textContent = `Detalles: ${currentAlbum.details || 'Sin detalles.'}`;
 
       const addBtn = document.getElementById('lbAddToCartBtn');
-      addBtn.onclick = () => {
-        const alreadyInCart = cart.some(item => item.id === currentAlbum.id);
-        if (alreadyInCart) {
-          showToast('Esta prenda única ya está en tu bolsa');
-          return;
-        }
-        cart.push({
-          id: currentAlbum.id,
-          title: currentAlbum.title,
-          brand: currentAlbum.brand || '',
-          itemStatus: currentAlbum.itemStatus || '',
-          condition: currentAlbum.condition,
-          isSecondHand: true,
-          size: currentAlbum.size,
-          price: currentAlbum.price,
-          img: currentAlbum.photos[0],
-          qty: 1
-        });
-        saveCart();
-        updateCartUI();
-        showToast(`"${currentAlbum.title}" agregado a tu bolsa`);
-      };
+      if (currentAlbum.sold) {
+        addBtn.disabled = true;
+        addBtn.textContent = 'Prenda vendida';
+        addBtn.onclick = null;
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = '+ Agregar esta prenda a la bolsa';
+        addBtn.onclick = () => {
+          const alreadyInCart = cart.some(item => item.id === currentAlbum.id);
+          if (alreadyInCart) {
+            showToast('Esta prenda única ya está en tu bolsa');
+            return;
+          }
+          cart.push({
+            id: currentAlbum.id,
+            title: currentAlbum.title,
+            brand: currentAlbum.brand || '',
+            itemStatus: currentAlbum.itemStatus || '',
+            condition: currentAlbum.condition,
+            isSecondHand: true,
+            size: currentAlbum.size,
+            price: currentAlbum.price,
+            img: currentAlbum.photos[0],
+            qty: 1
+          });
+          saveCart();
+          updateCartUI();
+          showToast(`"${currentAlbum.title}" agregado a tu bolsa`);
+        };
+      }
 
       updateLightboxView();
       document.getElementById('lightboxModal').classList.add('open');
@@ -2413,8 +2492,9 @@
       mainImg.setAttribute('data-filename', currentFile);
       mainImg.src = currentFile;
 
+      const statusText = currentAlbum.sold ? 'Vendido' : (currentAlbum.itemStatus || '-');
       document.getElementById('lbCounter').textContent =
-        `Foto ${currentPhotoIndex + 1} de ${total} · Marca: ${currentAlbum.brand || '-'} · ${currentAlbum.size} · Estado: ${currentAlbum.itemStatus || '-'} · ${formatPrice(currentAlbum.price)}`;
+        `Foto ${currentPhotoIndex + 1} de ${total} · Marca: ${currentAlbum.brand || '-'} · ${currentAlbum.size} · Estado: ${statusText} · ${formatPrice(currentAlbum.price)}`;
 
       const thumbsContainer = document.getElementById('lbThumbs');
       thumbsContainer.innerHTML = currentAlbum.photos.map((photoUrl, idx) => `
@@ -2495,7 +2575,7 @@
         shSection.classList.add('active');
         mainCatalog.style.display = 'none';
         const shCount = renderSecondHandGallery();
-        countLabel.textContent = `Galería Segunda Mano · ${shCount} ${shCount === 1 ? 'prenda disponible' : 'prendas disponibles'}`;
+        countLabel.textContent = `Galería Segunda Mano · ${shCount} ${shCount === 1 ? 'prenda' : 'prendas'}`;
         return;
       }
 
@@ -2542,35 +2622,39 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(product => `
-        <article class="product-card">
-          <div class="product-img-wrap">
-            <img src="${escapeHtml(product.img)}" alt="${escapeHtml(product.title)}" loading="lazy">
-            <img src="logo-flagusof.jpeg" alt="" class="watermark-logo" onerror="this.style.display='none'">
-            <span class="condition-badge badge-new">✨ Primera Mano</span>
-            <span class="category-tag">${escapeHtml(product.categoryLabel)}</span>
-          </div>
-          <div class="product-info">
-            <div class="product-meta">
-              <span>${escapeHtml(product.size)}</span>
-              <span>${escapeHtml(product.condition)}</span>
+      grid.innerHTML = filtered.map(product => {
+        const isSold = Boolean(product.sold);
+        return `
+          <article class="product-card ${isSold ? 'is-sold' : ''}">
+            <div class="product-img-wrap">
+              <img src="${escapeHtml(product.img)}" alt="${escapeHtml(product.title)}" loading="lazy">
+              <img src="logo-flagusof.jpeg" alt="" class="watermark-logo" onerror="this.style.display='none'">
+              ${isSold ? `<span class="sold-badge">VENDIDO</span>` : ''}
+              <span class="condition-badge badge-new">✨ Primera Mano</span>
+              <span class="category-tag">${escapeHtml(product.categoryLabel)}</span>
             </div>
-            <h3 class="product-title">${escapeHtml(product.title)}</h3>
-            <p class="product-desc">${escapeHtml(product.desc)}</p>
-            <div class="product-footer">
-              <span class="product-price">${formatPrice(product.price)}</span>
-              <button class="add-cart-btn" onclick="addToCart(${product.id})">
-                + Agregar
-              </button>
+            <div class="product-info">
+              <div class="product-meta">
+                <span>${escapeHtml(product.size)}</span>
+                <span>${isSold ? 'Vendido' : escapeHtml(product.condition)}</span>
+              </div>
+              <h3 class="product-title">${escapeHtml(product.title)}</h3>
+              <p class="product-desc">${escapeHtml(product.desc)}</p>
+              <div class="product-footer">
+                <span class="product-price">${formatPrice(product.price)}</span>
+                <button class="add-cart-btn" ${isSold ? 'disabled' : `onclick="addToCart(${product.id})"`}>
+                  ${isSold ? 'Vendido' : '+ Agregar'}
+                </button>
+              </div>
             </div>
-          </div>
-        </article>
-      `).join('');
+          </article>
+        `;
+      }).join('');
     }
 
     function addToCart(productId) {
       const item = products.find(p => p.id === productId);
-      if (!item) return;
+      if (!item || item.sold) return;
 
       const existing = cart.find(i => i.id === item.id);
       if (existing) {
